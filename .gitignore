@@ -1,0 +1,75 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+.env
+
+# Jupyter Notebook checkpoints & autosaves
+.ipynb_checkpoints/
+*-checkpoint.ipynb
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# Project-specific Data & Datasets
+data/
+datasets/
+raw_data/
+*.csv
+*.parquet
+
+# Model Artifacts & Checkpoints
+artifacts/
+models/
+*.pkl
+*.pickle
+*.joblib
+*.txt
+*.bin
+*.pth
+*.onnx
+
+# Exceptions: Explicitly track required repository files & images
+!requirements.txt
+!README.md
+!LICENSE
+!urbanfloodbench_pipeline.ipynb
+!docs/
+!docs/*
+!results/
+!results/*
