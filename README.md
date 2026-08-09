@@ -7,15 +7,7 @@ Hybrid machine learning framework for autoregressive water-level prediction acro
 [![Kaggle](https://img.shields.io/badge/Kaggle-UrbanFloodBench-20BEFF?style=for-the-badge&logo=kaggle&logoColor=white)](https://www.kaggle.com/competitions/urban-flood-modelling)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
----
-
-## Competition Result
-
-**Private Leaderboard Rank: 72**
-
-![Private Leaderboard Rank 72](results/leaderboard.png)
-
----
+<br>
 
 ## Overview
 
@@ -28,7 +20,7 @@ Hybrid machine learning framework for autoregressive water-level prediction acro
   - **2D Surface Mesh Nodes:** Overland surface cells where water pools and flows. Water levels cannot physically fall below terrain surface elevation.
 - **Multi-Model Network Generalization:** Predictions span two independent urban hydraulic catchment models (**Model 1** and **Model 2**), each with distinct topological geometries, spatial densities, and node counts.
 
----
+<br>
 
 ## Approach
 
@@ -62,7 +54,7 @@ UrbanFloodBench Dataset (Rainfall + Static Topology)
             Final Predictions (submission.csv)
 ```
 
----
+<br>
 
 ## Feature Engineering
 
@@ -93,7 +85,7 @@ Domain-informed features designed to provide soft physical priors without runnin
 - **Physics-Expected Delta (`exp_delta`):** Simplified rainfall-drainage volume balance hint ($\text{rainfall}_{\text{ft}} - 0.01 \times \text{depth}$).
 - **Initial Depth & Freeboard (`init_d`, `fboard`):** Depth above floor at warmup end and remaining freeboard to terrain surface.
 
----
+<br>
 
 ## Hybrid Model
 
@@ -126,7 +118,7 @@ $$\Delta WL_{\text{final}} = 0.90 \times \Delta WL_{\text{LightGBM}} + 0.10 \tim
 
 The linear ARX component acts as an anchor, preventing non-linear tree predictions from diverging over long temporal horizons.
 
----
+<br>
 
 ## Validation Strategy
 
@@ -139,7 +131,7 @@ The linear ARX component acts as an anchor, preventing non-linear tree predictio
   - **Calibration Pool (4 events):** Post-processing validation.
   All 13 holdout events remain strictly excluded from model training.
 
----
+<br>
 
 ## Autoregressive Forecasting
 
@@ -154,7 +146,7 @@ Inference progresses sequentially through an 8-stage recursive loop:
 7. **History Update:** Advance water-level and delta queues with newly predicted states.
 8. **Recursive Iteration:** Repeat steps 2–7 until event completion.
 
----
+<br>
 
 ## Stability & Physical Guards
 
@@ -169,7 +161,7 @@ To guarantee numeric stability across multi-hundred-step rollouts:
 - **Hard Physical Ceiling:** Clamps water depth to a maximum of 15.0 ft above floor elevation.
 - **Sanity Validation:** Vectorized checks ensure zero NaN or Infinity values in generated submission frames.
 
----
+<br>
 
 ## Evaluation
 
@@ -185,17 +177,17 @@ $$\text{SRMSE}_{\text{node}} = \frac{\text{RMSE}_{\text{node}}}{\sigma_{\text{no
 
 *Unit tests verifying all 5 metric levels are embedded and executed directly within the pipeline notebook (`urbanfloodbench_pipeline.ipynb`).*
 
----
+<br>
 
-## Results
+## Competition Result
 
-- **Private Leaderboard Rank: 72**
-- **Submission Output:** `submission.csv` containing 50,910,192 predicted rows across all test events.
-- **Prediction Bounds:** Water levels strictly bounded within $[0.0000, 361.7103]\text{ ft}$.
+**Private Leaderboard Rank: 72**
 
----
+![Private Leaderboard Rank 72](results/leaderboard.png)
 
-## Project Structure
+<br>
+
+### Project Structure
 
 ```
 UrbanFloodBench/
@@ -209,10 +201,9 @@ UrbanFloodBench/
 └── docs/
     └── pipeline.png
 ```
+<br>
 
----
-
-## Installation
+### Installation
 
 ```bash
 # Clone repository
@@ -222,10 +213,9 @@ cd UrbanFloodBench
 # Install required dependencies
 pip install -r requirements.txt
 ```
+<br>
 
----
-
-## Dataset
+### Dataset
 
 > **Note:** The competition dataset is **not** included in this repository due to Kaggle competition terms.
 
@@ -234,9 +224,9 @@ To run the pipeline locally or on Kaggle:
 2. Download the official dataset files (`Models/Model_1/`, `Models/Model_2/`, `sample_submission.csv`).
 3. Update the dataset directory paths (`BASE` and `SUB_PATH`) in Section 3 of `urbanfloodbench_pipeline.ipynb`.
 
----
+<br>
 
-## Running the Notebook
+### Running the Notebook
 
 1. Open `urbanfloodbench_pipeline.ipynb` in Jupyter Notebook, JupyterLab, or VS Code.
 2. Confirm environment paths under **Section 3: Environment & Configuration**.
@@ -244,9 +234,9 @@ To run the pipeline locally or on Kaggle:
 
 *Note: Model training across both hydraulic networks requires substantial computational resources (GPU recommended for LightGBM).*
 
----
+<br>
 
-## Tech Stack
+### Tech Stack
 
 | Component | Library / Framework | Usage |
 |---|---|---|
@@ -256,15 +246,15 @@ To run the pipeline locally or on Kaggle:
 | **Data Manipulation** | Pandas, NumPy | Vectorized feature construction & array operations |
 | **Execution** | Jupyter Notebook | End-to-end pipeline execution |
 
----
+<br>
 
-## Competition Reference
+### Competition Reference
 
 - **Kaggle Competition Page:** [UrbanFloodBench: Flood Modelling](https://www.kaggle.com/competitions/urban-flood-modelling)
 
----
+<br>
 
-## Citation
+### Citation
 
 If referencing this competition or dataset, please cite the official benchmark paper:
 
@@ -277,8 +267,7 @@ If referencing this competition or dataset, please cite the official benchmark p
   url = {https://www.kaggle.com/competitions/urban-flood-modelling}
 }
 ```
-
----
+<br>
 
 ## License
 
